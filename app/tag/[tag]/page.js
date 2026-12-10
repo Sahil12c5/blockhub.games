@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { hubs, getAllHubs, getHubBySlug, getGamesForHub } from "@/data/hubs";
+import { getAllBlogPosts } from "@/data/blog";
 import { getAllGames } from "@/data/games";
 import GameCard from "@/components/GameCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -234,6 +235,24 @@ export default async function TagHubPage({ params }) {
             <span>•</span>
             <span>No Downloads Needed</span>
           </div>
+
+          {(() => {
+            const matchingGuides = getAllBlogPosts().filter((p) => p.hubSlug === hub.slug);
+            if (matchingGuides.length === 0) return null;
+            return (
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                {matchingGuides.map((guide) => (
+                  <Link
+                    key={guide.slug}
+                    href={`/blog/${guide.slug}`}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 text-xs font-semibold transition-colors"
+                  >
+                    <span>Read our guide: {guide.h1} →</span>
+                  </Link>
+                ))}
+              </div>
+            );
+          })()}
         </div>
       </section>
 

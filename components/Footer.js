@@ -124,6 +124,11 @@ export default function Footer() {
                   Contact & Support
                 </Link>
               </li>
+              <li>
+                <Link href="/blog" className="py-1.5 sm:py-0.5 inline-block hover:text-emerald-400 transition-colors">
+                  Blog
+                </Link>
+              </li>
             </ul>
           </div>
 

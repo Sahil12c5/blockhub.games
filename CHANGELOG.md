@@ -2,6 +2,22 @@
 
 All notable changes to the BlockHub.games platform are documented in this file.
 
+## [Original Editorial Blog Section (/blog & 8 Guides)] - 2026-12-10
+
+### Added
+- **Blog Section (`/blog` & `/blog/[slug]`)**:
+  - Created `data/blog.js` with 8 original, data-grounded player guides (602–669 words each, 0 repeated 5+ word phrases across articles):
+    - `best-car-parking-games-online-free`, `best-2-player-games-one-keyboard`, `best-zombie-games-browser`, `referee-simulator-3d-controls-tips-how-to-play`, `best-obby-parkour-games-online`, `best-stickman-ragdoll-games`, `best-truck-bus-driving-games`, `best-free-football-soccer-games`.
+  - Added `/blog` index (`app/blog/page.js`) and `/blog/[slug]` static article pages (`app/blog/[slug]/page.js`) with unique titles (50–57 chars), meta descriptions (120–127 chars), self-referencing canonicals, `ArticleJsonLd` (`components/JsonLd.js`), and `BreadcrumbJsonLd` (no `aggregateRating`).
+- **Sitemap & Internal Linking**:
+  - Updated `scripts/generate-sitemap.js` to output `public/sitemap-blog.xml` (9 URLs) and reference it in `public/sitemap.xml`.
+  - Added `Blog` link to `components/Footer.js`.
+  - Added `"Read our guide"` links on matching hub pages (`app/tag/[tag]/page.js`) and `/category/sports` (`app/category/[name]/page.js`).
+
+### Verified
+- **Quality Gates**: `node scripts/check-mapped-keywords.js` (25/25 passed) and `node scripts/check-onpage-keywords.js` (0 violations).
+- **Production Build**: 435/435 static routes compiled and prerendered with 0 errors via `npm run build`.
+
 ## [SERP Snippet Intent Alignments & Bing IndexNow Key Setup] - 2026-11-13
 
 ### Changed

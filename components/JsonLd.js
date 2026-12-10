@@ -158,3 +158,39 @@ export function CategoryJsonLd({ category, baseUrl = "https://blockhub.games" })
   );
 }
 
+export function ArticleJsonLd({ post, baseUrl = "https://blockhub.games" }) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.h1,
+    description: post.metaDescription,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt || post.publishedAt,
+    inLanguage: "en",
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `${baseUrl}/blog/${post.slug}`,
+    },
+    author: {
+      "@type": "Organization",
+      name: "BlockHub.games",
+      url: baseUrl,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "BlockHub.games",
+      logo: {
+        "@type": "ImageObject",
+        url: `${baseUrl}/logo.svg`,
+      },
+    },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+

@@ -234,6 +234,17 @@ export default async function CategoryPage({ params }) {
             <span>•</span>
             <span>No Downloads Needed</span>
           </div>
+
+          {category.slug === "sports" && (
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <Link
+                href="/blog/referee-simulator-3d-controls-tips-how-to-play"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 text-xs font-semibold transition-colors"
+              >
+                <span>Read our guide: Referee Simulator 3D: Controls, Tips, and How to Play →</span>
+              </Link>
+            </div>
+          )}
         </div>
       </section>
 

@@ -3,6 +3,21 @@
 All notable changes to content generation, quality gates, indexing status, and reports are documented in this file.
 
 ---
+## [2026-12-10 14:40:00] Original Editorial Blog Section (/blog & 8 Guides)
+
+### Summary of Changes
+- **Editorial Blog Addition**:
+  - Created `data/blog.js`, `app/blog/page.js`, and `app/blog/[slug]/page.js` with 8 original 600+ word guides grounded strictly in verified catalog facts (`0` repeated 5-word phrases across articles).
+  - Added `ArticleJsonLd` in `components/JsonLd.js` and self-referencing canonicals (`no aggregateRating`).
+- **Sitemap & Internal Links**:
+  - Added `public/sitemap-blog.xml` generation to `scripts/generate-sitemap.js` and indexed it in `public/sitemap.xml`.
+  - Added `Blog` link in `components/Footer.js` and `"Read our guide"` links across matching hubs (`app/tag/[tag]/page.js`) and `/category/sports` (`app/category/[name]/page.js`).
+- **Quality Gates & Build**:
+  - Passed `scripts/check-mapped-keywords.js` (25/25 verified).
+  - Passed `scripts/check-onpage-keywords.js` (0 violations).
+  - Prerendered 435/435 static routes with 0 errors via `npm run build`.
+
+---
 ## [2026-11-13 14:20:00] SERP Snippet Intent Alignments & Bing IndexNow Key Setup
 
 ### Summary of Changes

@@ -3,6 +3,7 @@ const path = require("path");
 const { games } = require("../data/games.js");
 const { categories } = require("../data/categories.js");
 const { hubs } = require("../data/hubs.js");
+const { blogPosts } = require("../data/blog.js");
 
 const BASE_URL = "https://blockhub.games";
 const localDate = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
@@ -93,6 +94,10 @@ let sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
     <loc>${BASE_URL}/sitemap-hubs.xml</loc>
     <lastmod>${TODAY}</lastmod>
   </sitemap>
+  <sitemap>
+    <loc>${BASE_URL}/sitemap-blog.xml</loc>
+    <lastmod>${TODAY}</lastmod>
+  </sitemap>
 `;
 
 for (const gf of gameSitemapFiles) {
@@ -153,11 +158,34 @@ for (const h of hubs) {
 hubsXml += `</urlset>\n`;
 fs.writeFileSync(path.join(publicDir, "sitemap-hubs.xml"), hubsXml, "utf8");
 
+// 5. Generate Blog Sitemap (public/sitemap-blog.xml)
+let blogXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${BASE_URL}/blog</loc>
+    <lastmod>${TODAY}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+`;
+for (const post of blogPosts) {
+  blogXml += `  <url>
+    <loc>${BASE_URL}/blog/${post.slug}</loc>
+    <lastmod>${TODAY}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+`;
+}
+blogXml += `</urlset>\n`;
+fs.writeFileSync(path.join(publicDir, "sitemap-blog.xml"), blogXml, "utf8");
+
 console.log("Successfully generated sitemap index and sub-sitemaps:");
 console.log(`- sitemap.xml (index)`);
 console.log(`- sitemap-pages.xml (${staticPages.length} pages)`);
 console.log(`- sitemap-categories.xml (${categories.length} categories)`);
 console.log(`- sitemap-hubs.xml (${hubs.length} topic hubs)`);
+console.log(`- sitemap-blog.xml (${blogPosts.length + 1} blog URLs)`);
 for (const gf of gameSitemapFiles) {
   console.log(`- ${gf} (${indexableGames.length} indexed games with image tags)`);
 }
